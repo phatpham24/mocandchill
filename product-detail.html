@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍵</text></svg>">
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -16,11 +16,13 @@
   <nav class="navbar">
     <div class="container">
       <a href="index.html" class="logo">
-        <div class="logo-icon">🍵</div>
+        <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
         Moc&<span>Chill</span>
       </a>
       <div class="nav-links">
         <a href="index.html">Trang chủ</a>
+        <a href="about.html">Về dự án</a>
+        <a href="duoc-lieu.html">Dược liệu</a>
         <a href="blog.html">Blog</a>
         <a href="shop.html" class="active">Cửa hàng</a>
         <a href="quiz.html">Quiz</a>
@@ -56,6 +58,10 @@
       <div class="product-tabs" id="productTabs">
         <!-- Rendered by JS -->
       </div>
+
+      <div class="medical-disclaimer-box">
+        <strong>⚖️ Khuyến cáo &amp; Miễn trừ trách nhiệm:</strong> Sản phẩm thảo mộc không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Không dùng vượt quá liều lượng khuyến nghị; phụ nữ mang thai, cho con bú hoặc người đang dùng thuốc điều trị vui lòng tham vấn bác sĩ/dược sĩ trước khi sử dụng.
+      </div>
     </div>
   </section>
 
@@ -77,7 +83,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo">
-            <div class="logo-icon">🍵</div>
+            <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
             Moc&<span>Chill</span>
           </a>
           <p>Nền tảng kết nối giới trẻ với lối sống thảo mộc, y học cổ truyền.</p>
@@ -96,7 +102,7 @@
         </div>
         <div class="footer-col">
           <h4>Về chúng tôi</h4>
-          <a href="#">Câu chuyện</a>
+          <a href="about.html">Câu chuyện</a>
           <a href="blog.html">Blog</a>
           <a href="#">Liên hệ</a>
         </div>
@@ -106,6 +112,9 @@
           <a href="#">Vận chuyển</a>
           <a href="#">FAQ</a>
         </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>⚕️ Tuyên bố miễn trừ trách nhiệm:</strong> Sản phẩm trà thảo mộc không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Vui lòng tham vấn bác sĩ Y học cổ truyền hoặc dược sĩ trước khi sử dụng nếu có cơ địa dị ứng hoặc bệnh lý nền.
       </div>
       <div class="footer-bottom">
         <span>© 2026 MocAndChill. All rights reserved.</span>
@@ -149,14 +158,19 @@
 
       document.getElementById('productDetail').innerHTML = `
         <div class="product-gallery">
-          <div class="product-gallery-main" style="background: linear-gradient(135deg, ${gradient})">
-            ${product.emoji}
+          <div class="product-gallery-main" id="galleryMain" style="background: linear-gradient(135deg, ${gradient})">
+            ${renderProductMedia(product.image, product.emoji, product.name + ' - Thành phẩm sau khi pha')}
+            <span class="gallery-caption-badge" id="galleryCaption">🍵 Thành phẩm sau khi pha</span>
           </div>
           <div class="product-gallery-thumbs">
-            <div class="thumb active" style="background: linear-gradient(135deg, ${gradient})">${product.emoji}</div>
-            <div class="thumb">📦</div>
-            <div class="thumb">🏷️</div>
-            <div class="thumb">📋</div>
+            <div class="thumb active" style="background: linear-gradient(135deg, ${gradient})"
+                 onclick="switchGalleryPhoto(this, '${product.image || ''}', '${product.emoji}', '🍵 Thành phẩm sau khi pha')" title="Thành phẩm sau khi pha">
+              ${renderProductMedia(product.image, product.emoji, 'Thành phẩm sau khi pha')}
+            </div>
+            <div class="thumb"
+                 onclick="switchGalleryPhoto(this, '${product.packageImage || ''}', '📦', '📦 Quy cách đóng gói')" title="Quy cách đóng gói">
+              ${renderProductMedia(product.packageImage, '📦', 'Quy cách đóng gói')}
+            </div>
           </div>
         </div>
 
@@ -250,7 +264,22 @@
         <div class="tab-content active" id="tab-desc">
           <h3 style="margin-bottom:12px; color:var(--primary-dark)">Về sản phẩm ${product.name}</h3>
           <p>${product.fullDesc}</p>
-          <br>
+
+          <div class="packaging-showcase">
+            <div class="packaging-showcase-media">
+              ${renderProductMedia(product.packageImage, '📦', product.name + ' - Quy cách đóng gói')}
+            </div>
+            <div class="packaging-showcase-info">
+              <h4>📦 Hình ảnh Quy cách Đóng gói Thực tế</h4>
+              <p>Sản phẩm được đóng gói kín ẩm chuẩn vệ sinh an toàn thực phẩm, giữ trọn hương thơm tự nhiên của thảo mộc.</p>
+              <div class="packaging-meta">
+                <span><strong>Quy cách:</strong> ${product.weight}</span>
+                <span><strong>Xuất xứ:</strong> ${product.origin}</span>
+              </div>
+              <p class="packaging-file-hint">Thư mục ảnh đóng gói: <code>${product.packageImage || ''}</code></p>
+            </div>
+          </div>
+
           <h4>Thành phần chính:</h4>
           <p>${product.ingredients}</p>
           <br>
@@ -290,9 +319,9 @@
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
                   <span style="font-size:0.8rem; min-width:20px">${star}★</span>
                   <div style="flex:1; height:8px; background:#eee; border-radius:4px; overflow:hidden">
-                    <div style="height:100%; background:#FFC107; border-radius:4px; width:${star === 5 ? 70 : star === 4 ? 20 : star === 3 ? 7 : 2 : 1}%"></div>
+                    <div style="height:100%; background:#FFC107; border-radius:4px; width:${star === 5 ? 70 : star === 4 ? 20 : star === 3 ? 7 : star === 2 ? 2 : 1}%"></div>
                   </div>
-                  <span style="font-size:0.8rem; color:var(--text-light); min-width:30px">${star === 5 ? '70%' : star === 4 ? '20%' : star === 3 ? '7%' : '2%'}</span>
+                  <span style="font-size:0.8rem; color:var(--text-light); min-width:30px">${star === 5 ? '70%' : star === 4 ? '20%' : star === 3 ? '7%' : star === 2 ? '2%' : '1%'}</span>
                 </div>
               `).join('')}
             </div>
@@ -348,8 +377,21 @@
         name: product.name,
         price: product.price,
         emoji: product.emoji,
+        image: product.image || '',
         qty: currentQty
       });
+    }
+
+    function switchGalleryPhoto(thumbEl, src, emoji, caption) {
+      document.querySelectorAll('.product-gallery-thumbs .thumb').forEach(t => t.classList.remove('active'));
+      thumbEl.classList.add('active');
+      const main = document.getElementById('galleryMain');
+      if (main) {
+        main.innerHTML = `
+          ${renderProductMedia(src, emoji, caption)}
+          <span class="gallery-caption-badge" id="galleryCaption">${caption}</span>
+        `;
+      }
     }
 
     function switchTab(btn, tabId) {

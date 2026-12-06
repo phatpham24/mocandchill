@@ -71,6 +71,8 @@ const PRODUCTS = [
     price: 89000,
     oldPrice: 120000,
     emoji: '🌼',
+    image: 'images/products/p1-brewed.jpg',
+    packageImage: 'images/products/p1-pack.jpg',
     badge: 'hot',
     rating: 4.8,
     reviews: 156,
@@ -87,6 +89,8 @@ const PRODUCTS = [
     category: 'Trà tăng lực',
     price: 95000,
     emoji: '🫚',
+    image: 'images/products/p2-brewed.jpg',
+    packageImage: 'images/products/p2-pack.jpg',
     badge: 'new',
     rating: 4.7,
     reviews: 98,
@@ -103,6 +107,8 @@ const PRODUCTS = [
     category: 'Trà thanh lọc',
     price: 75000,
     emoji: '🌿',
+    image: 'images/products/p3-brewed.jpg',
+    packageImage: 'images/products/p3-pack.jpg',
     badge: 'sale',
     rating: 4.9,
     reviews: 234,
@@ -119,6 +125,8 @@ const PRODUCTS = [
     category: 'Trà thư giãn',
     price: 110000,
     emoji: '🪷',
+    image: 'images/products/p4-brewed.jpg',
+    packageImage: 'images/products/p4-pack.jpg',
     badge: 'new',
     rating: 4.6,
     reviews: 87,
@@ -135,6 +143,8 @@ const PRODUCTS = [
     category: 'Trà sảng khoái',
     price: 69000,
     emoji: '🍋',
+    image: 'images/products/p5-brewed.jpg',
+    packageImage: 'images/products/p5-pack.jpg',
     badge: 'hot',
     rating: 4.5,
     reviews: 178,
@@ -152,6 +162,8 @@ const PRODUCTS = [
     price: 299000,
     oldPrice: 380000,
     emoji: '🍂',
+    image: 'images/products/p6-brewed.jpg',
+    packageImage: 'images/products/p6-pack.jpg',
     badge: 'sale',
     rating: 4.9,
     reviews: 67,
@@ -168,6 +180,8 @@ const PRODUCTS = [
     category: 'Trà tăng lực',
     price: 85000,
     emoji: '☕',
+    image: 'images/products/p7-brewed.jpg',
+    packageImage: 'images/products/p7-pack.jpg',
     badge: '',
     rating: 4.4,
     reviews: 112,
@@ -185,6 +199,8 @@ const PRODUCTS = [
     price: 450000,
     oldPrice: 550000,
     emoji: '🫖',
+    image: 'images/products/p8-brewed.jpg',
+    packageImage: 'images/products/p8-pack.jpg',
     badge: 'hot',
     rating: 4.8,
     reviews: 45,
@@ -320,17 +336,30 @@ function initScrollAnimations() {
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 }
 
-// Generate product card HTML
+// Render product image with automatic emoji fallback if image file is not added yet
+function renderProductMedia(src, emoji, alt, fallbackClass = 'product-emoji-fallback') {
+  if (!src) {
+    return `<span class="${fallbackClass}">${emoji || '🍵'}</span>`;
+  }
+  return `
+    <img src="${src}" alt="${alt}" class="product-photo" loading="lazy"
+         onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+    <span class="${fallbackClass}" style="display:none">${emoji || '🍵'}</span>
+  `;
+}
+
+// Generate product card HTML (outer card shows brewed product image)
 function createProductCard(product) {
+  const safeName = product.name.replace(/'/g, "\\'");
   return `
     <div class="product-card fade-in" data-id="${product.id}">
       <div class="product-image" style="background: linear-gradient(135deg, ${getGradient(product.id)})">
         ${product.badge ? `<span class="product-badge ${product.badge}">${getBadgeText(product.badge)}</span>` : ''}
         <div class="quick-actions">
-          <button onclick="event.stopPropagation(); Cart.addItem({id:${product.id}, name:'${product.name.replace(/'/g, "\\'")}', price:${product.price}, emoji:'${product.emoji}'})" title="Thêm vào giỏ">🛒</button>
+          <button onclick="event.stopPropagation(); Cart.addItem({id:${product.id}, name:'${safeName}', price:${product.price}, emoji:'${product.emoji}', image:'${product.image || ''}'})" title="Thêm vào giỏ">🛒</button>
           <button title="Yêu thích">♡</button>
         </div>
-        <span style="font-size:5rem">${product.emoji}</span>
+        ${renderProductMedia(product.image, product.emoji, product.name + ' - Thành phẩm sau khi pha')}
       </div>
       <div class="product-info">
         <div class="product-category">${product.category}</div>
@@ -345,7 +374,7 @@ function createProductCard(product) {
             ${formatPrice(product.price)}
             ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ''}
           </div>
-          <button class="add-to-cart-btn" onclick="event.stopPropagation(); Cart.addItem({id:${product.id}, name:'${product.name.replace(/'/g, "\\'")}', price:${product.price}, emoji:'${product.emoji}'})" title="Thêm vào giỏ">+</button>
+          <button class="add-to-cart-btn" onclick="event.stopPropagation(); Cart.addItem({id:${product.id}, name:'${safeName}', price:${product.price}, emoji:'${product.emoji}', image:'${product.image || ''}'})" title="Thêm vào giỏ">+</button>
         </div>
       </div>
     </div>

@@ -106,8 +106,3 @@ MocAndChill/
 - [ ] **Cộng đồng C2C:** Diễn đàn trao đổi mẹo sống xanh và công thức pha chế thảo mộc tự làm.
 
 ---
-
-## 👨‍💻 Tác giả & Đồ án môn học
-- **Đồ án:** Khởi nghiệp / Kỹ năng khởi nghiệp (KNKN) - Năm 3
-- **Thương hiệu đề xuất:** MocAndChill
-- **Năm thực hiện:** 2026

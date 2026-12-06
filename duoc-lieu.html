@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bách Khoa Dược Liệu Chuẩn E-E-A-T – MocAndChill</title>
+  <meta name="description" content="Tra cứu dược liệu Đông y đa chiều theo bộ phận dùng, tính vị, quy kinh, định danh khoa học và cảnh báo an toàn chuẩn E-E-A-T.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+  <style>
+    /* ===== HERB PAGE SPECIFIC STYLES ===== */
+    .herb-filter-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .herb-search-box {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .herb-search-box input {
+      width: 100%;
+      padding: 14px 20px 14px 48px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      outline: none;
+      background: var(--bg);
+      transition: var(--transition);
+    }
+
+    .herb-search-box input:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(46,93,58,0.1);
+    }
+
+    .herb-search-box::before {
+      content: '🔍';
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+    }
+
+    .herb-cat-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .herb-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      background: white;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: var(--transition);
+      color: var(--text);
+    }
+
+    .herb-cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .herb-cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .herb-cat-btn .cat-count {
+      background: rgba(0,0,0,0.08);
+      padding: 2px 8px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+    }
+
+    .herb-cat-btn.active .cat-count {
+      background: rgba(255,255,255,0.28);
+    }
+
+    .herb-multi-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .multi-filter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .multi-filter-item label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .multi-filter-item select {
+      padding: 8px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      background: white;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .multi-filter-item select:focus {
+      border-color: var(--primary);
+    }
+
+    .herb-toolbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* Herb Cards */
+    .herbs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .herb-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .herb-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+    }
+
+    .herb-card-header {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .herb-card-header img.herb-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .herb-card:hover .herb-card-header img.herb-photo {
+      transform: scale(1.06);
+    }
+
+    .herb-emoji {
+      font-size: 4.5rem;
+    }
+
+    .herb-part-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(46,93,58,0.9);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .herb-category-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .herb-card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .herb-card-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .herb-scientific {
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--primary-light);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .herb-local-name {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .herb-summary {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .herb-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--text);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .herb-benefits-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .herb-benefits-preview span {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--bg);
+      border-radius: 50px;
+      color: var(--text);
+    }
+
+    .herb-detail-btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    /* ===== GLOSSARY SECTION ===== */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .glossary-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .glossary-card:hover {
+      box-shadow: var(--shadow);
+      border-color: var(--secondary);
+    }
+
+    .glossary-term {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .glossary-modern {
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: #FFF3E0;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .glossary-card p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    /* ===== HERB MODAL ===== */
+    .herb-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .herb-modal.active {
+      opacity: 1;
+    }
+
+    .herb-modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .herb-modal-content {
+      position: relative;
+      background: white;
+      border-radius: var(--radius);
+      max-width: 840px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .herb-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .herb-modal-close:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+
+    .herb-modal-header {
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .herb-modal-photo-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.65);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .herb-modal-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .herb-modal-emoji {
+      font-size: 4rem;
+    }
+
+    .herb-ident-photo-box {
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .herb-ident-photo-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .herb-ident-photo-box span {
+      display: block;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .herb-modal-header h1 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .herb-modal-scientific {
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .herb-modal-body {
+      padding: 24px 40px 40px;
+    }
+
+    .eeat-reviewer-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #E8F5E9;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+
+    .herb-quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .herb-quick-info div {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .herb-plain-explain {
+      padding: 12px 16px;
+      background: #FFF3E0;
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .herb-section {
+      margin-bottom: 28px;
+    }
+
+    .herb-section h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .herb-ident-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ident-card {
+      padding: 16px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .ident-card h4 {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .ident-card p {
+      font-size: 0.86rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    .ident-warning {
+      padding: 12px 16px;
+      background: #FFEBEE;
+      border-left: 4px solid #D32F2F;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: #B71C1C;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .ident-credit {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .herb-description p {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .herb-benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .herb-benefit-card {
+      padding: 18px;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+
+    .herb-benefit-card .benefit-icon {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .herb-benefit-card h4 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .herb-benefit-card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .herb-usage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .herb-usage-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+    }
+
+    .herb-usage-item .usage-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .herb-usage-item h4 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .herb-usage-item p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .herb-cautions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .caution-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #FFF8E1;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid #FFC107;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .herb-folklore {
+      background: linear-gradient(135deg, var(--warm), #FFF3E0);
+      border-radius: var(--radius);
+      padding: 20px !important;
+      border-left: 4px solid var(--accent);
+    }
+
+    .herb-folklore p {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .herb-references {
+      list-style: decimal;
+      padding-left: 20px;
+      font-size: 0.86rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 1024px) {
+      .herbs-grid, .glossary-grid { grid-template-columns: repeat(2, 1fr); }
+      .herb-quick-info, .herb-benefits-grid, .herb-ident-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .herbs-grid, .glossary-grid { grid-template-columns: 1fr; }
+      .herb-modal-header { flex-direction: column; text-align: center; padding: 24px; }
+      .herb-modal-body { padding: 16px 20px 24px; }
+      .herb-modal-emoji { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
+        Moc&amp;<span>Chill</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="about.html">Về dự án</a>
+        <a href="duoc-lieu.html" class="active">Dược liệu</a>
+        <a href="blog.html">Blog</a>
+        <a href="shop.html">Cửa hàng</a>
+        <a href="quiz.html">Quiz</a>
+      </div>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">
+          🛒 <span class="cart-badge" data-count="0"></span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary btn-sm">Làm Quiz ✨</a>
+      </div>
+      <div class="mobile-toggle" onclick="this.closest('.navbar').querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" style="background: linear-gradient(135deg, #E8F5E9, var(--cream), #FFF3E0)">
+    <div class="container">
+      <h1>🌿 Bách Khoa Dược Liệu Chuẩn E-E-A-T</h1>
+      <p>Tra cứu đa chiều tên khoa học, bộ phận dùng, tính vị – quy kinh, nhận diện đa góc độ và cảnh báo an toàn</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section">
+    <div class="container">
+      <!-- Multi-dimensional Filter Panel -->
+      <div class="herb-filter-panel">
+        <div class="herb-search-box">
+          <input type="text" id="herbSearch" placeholder="Tìm theo tên Việt, tên địa phương, tên Latin hoặc họ thực vật...">
+        </div>
+
+        <div class="herb-cat-filters" id="herbCategories"></div>
+
+        <div class="herb-multi-filters">
+          <div class="multi-filter-item">
+            <label for="partFilter">🌱 Bộ phận dùng:</label>
+            <select id="partFilter"></select>
+          </div>
+          <div class="multi-filter-item">
+            <label for="natureFilter">🌡️ Tính vị:</label>
+            <select id="natureFilter"></select>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="resetHerbFilters()">↺ Đặt lại</button>
+        </div>
+      </div>
+
+      <div class="herb-toolbar-meta">
+        <span id="herbResultCount">Đang hiển thị 24/24 vị dược liệu</span>
+        <span>🩺 Kiểm duyệt bởi Hội đồng Cố vấn Dược liệu &amp; YHCT</span>
+      </div>
+
+      <!-- Herbs Grid -->
+      <div class="herbs-grid" id="herbsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Plain-Language TCM Glossary -->
+  <section class="section" style="background: var(--cream)">
+    <div class="container">
+      <div class="section-header">
+        <h2>💡 Bình Dân Hóa Thuật Ngữ Đông Y</h2>
+        <p>Giải nghĩa các khái niệm Y học cổ truyền sang ngôn ngữ hiện đại để người trẻ dễ hiểu, dễ nhớ</p>
+        <div class="leaf-divider">📖</div>
+      </div>
+      <div class="glossary-grid" id="tcmGlossaryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
+            Moc&amp;<span>Chill</span>
+          </a>
+          <p>Nền tảng kết nối giới trẻ với lối sống thảo mộc, y học cổ truyền.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🎵</a>
+            <a href="#">📺</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Sản phẩm</h4>
+          <a href="shop.html">Trà thảo mộc</a>
+          <a href="shop.html">Set quà tặng</a>
+          <a href="shop.html">Dụng cụ pha trà</a>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <a href="about.html">Về dự án</a>
+          <a href="duoc-lieu.html">Bách khoa dược liệu</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="#">Chính sách đổi trả</a>
+          <a href="#">Vận chuyển</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>⚕️ Tuyên bố miễn trừ trách nhiệm (Medical Disclaimer):</strong> Thông tin trên Bách khoa Dược liệu chỉ mang tính chất giáo dục và tra cứu tham khảo, tuyệt đối không thay thế cho chẩn đoán, kê đơn hay điều trị y khoa. Vui lòng tham vấn bác sĩ Y học cổ truyền hoặc dược sĩ trước khi áp dụng.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MocAndChill. All rights reserved.</span>
+        <span>Made with 🍵 &amp; ❤️</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/duoc-lieu.js"></script>
+</body>
+</html>

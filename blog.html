@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍵</text></svg>">
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -16,11 +16,13 @@
   <nav class="navbar">
     <div class="container">
       <a href="index.html" class="logo">
-        <div class="logo-icon">🍵</div>
+        <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
         Moc&<span>Chill</span>
       </a>
       <div class="nav-links">
         <a href="index.html">Trang chủ</a>
+        <a href="about.html">Về dự án</a>
+        <a href="duoc-lieu.html">Dược liệu</a>
         <a href="blog.html" class="active">Blog</a>
         <a href="shop.html">Cửa hàng</a>
         <a href="quiz.html">Quiz</a>
@@ -72,6 +74,10 @@
 
           <!-- Blog Grid -->
           <div class="blog-grid" id="blogPageGrid" style="grid-template-columns: repeat(2, 1fr)"></div>
+
+          <div class="medical-disclaimer-box">
+            <strong>🩺 Kiểm duyệt E-E-A-T &amp; Miễn trừ trách nhiệm:</strong> Các bài viết sức khỏe trên MocAndChill được tham khảo từ Dược điển Việt Nam, sách <em>Những cây thuốc và vị thuốc Việt Nam</em> (GS. Đỗ Tất Lợi) và PubMed, kiểm duyệt bởi <strong>ThS. DS. Nguyễn Minh Khuê</strong>. Nội dung chỉ mang tính giáo dục, không thay thế tư vấn y khoa chuyên nghiệp.
+          </div>
         </div>
 
         <!-- Sidebar -->
@@ -177,7 +183,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo">
-            <div class="logo-icon">🍵</div>
+            <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
             Moc&<span>Chill</span>
           </a>
           <p>Nền tảng kết nối giới trẻ với lối sống thảo mộc, y học cổ truyền.</p>
@@ -196,7 +202,7 @@
         </div>
         <div class="footer-col">
           <h4>Về chúng tôi</h4>
-          <a href="#">Câu chuyện</a>
+          <a href="about.html">Câu chuyện</a>
           <a href="blog.html">Blog</a>
           <a href="#">Liên hệ</a>
         </div>
@@ -206,6 +212,9 @@
           <a href="#">Vận chuyển</a>
           <a href="#">FAQ</a>
         </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>⚕️ Tuyên bố miễn trừ trách nhiệm (Medical Disclaimer):</strong> Các bài viết chia sẻ kiến thức thảo mộc trên MocAndChill chỉ mang tính tham khảo giáo dục, không thay thế cho chẩn đoán, kê đơn hay điều trị y khoa.
       </div>
       <div class="footer-bottom">
         <span>© 2026 MocAndChill. All rights reserved.</span>

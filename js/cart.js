@@ -40,7 +40,7 @@ function renderCart() {
       return `
         <div class="cart-item" data-id="${item.id}">
           <div class="cart-item-info">
-            <div class="cart-item-thumb">${item.emoji || (product ? product.emoji : '🍵')}</div>
+            <div class="cart-item-thumb">${renderProductMedia(item.image || (product ? product.image : ''), item.emoji || (product ? product.emoji : '🍵'), item.name)}</div>
             <div>
               <h4>${item.name}</h4>
               <p>${product ? product.category : ''}</p>

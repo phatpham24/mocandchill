@@ -61,6 +61,14 @@ const QUIZ_RESULTS = {
       'Uống trà hoa cúc 30 phút trước khi ngủ',
       'Kết hợp với thiền 10 phút mỗi ngày',
       'Hạn chế caffeine sau 3 giờ chiều'
+    ],
+    movies: [
+      { title: 'Little Forest (Khu Rừng Nhỏ – 2018)', genre: 'Chữa lành • Hàn Quốc', desc: 'Nhịp phim chậm rãi về cô gái trở về quê tự nấu ăn, trồng trọt, cực kỳ hợp để thư giãn đầu óc.' },
+      { title: 'My Neighbor Totoro (Hàng Xóm Tôi Là Totoro)', genre: 'Hoạt hình Ghibli • Nhật Bản', desc: 'Ấm áp, trong trẻo, giúp tâm trí nhẹ nhàng trước giờ đi ngủ.' }
+    ],
+    music: [
+      { title: 'Rainy Night Lo-fi & Warm Acoustic', vibe: 'Lo-fi / Piano nhẹ', query: 'lofi chill rainy night sleep music' },
+      { title: 'Nhạc Không Lời Đêm Khuya (Ghibli Piano)', vibe: 'Nhạc cụ thư giãn', query: 'studio ghibli relaxing piano collection' }
     ]
   },
   energy: {
@@ -72,6 +80,14 @@ const QUIZ_RESULTS = {
       'Uống 1 ly trà gừng nghệ mỗi sáng',
       'Bổ sung thêm vitamin C tự nhiên',
       'Tập thể dục nhẹ 15-20 phút mỗi ngày'
+    ],
+    movies: [
+      { title: 'The Secret Life of Walter Mitty (2013)', genre: 'Phiêu lưu • Truyền cảm hứng', desc: 'Thức tỉnh tinh thần xê dịch và tiếp thêm động lực cho ngày mới đầy năng lượng.' },
+      { title: 'Chef (Siêu Đầu Bếp – 2014)', genre: 'Hài hước • Ẩm thực', desc: 'Tươi vui, giàu nhịp điệu, truyền cảm hứng sáng tạo và yêu đời.' }
+    ],
+    music: [
+      { title: 'Morning Coffeehouse Acoustic & Bossa Nova', vibe: 'Acoustic / Bossa Nova', query: 'morning acoustic bossa nova upbeat playlist' },
+      { title: 'Indie Việt Tươi Sáng (Buổi Sáng Chill)', vibe: 'Indie Pop', query: 'nhac indie viet buoi sang tich cuc' }
     ]
   },
   detox: {
@@ -83,6 +99,14 @@ const QUIZ_RESULTS = {
       'Uống trà atiso sau bữa ăn 30 phút',
       'Uống đủ 2 lít nước mỗi ngày',
       'Ăn nhiều rau xanh và trái cây'
+    ],
+    movies: [
+      { title: 'Eat Pray Love (Ăn, Cầu Nguyện, Yêu)', genre: 'Tâm lý • Du lịch', desc: 'Hành trình tìm lại sự cân bằng và lắng nghe cơ thể sau những bộn bề.' },
+      { title: 'Julie & Julia (2009)', genre: 'Ẩm thực • Nhẹ nhàng', desc: 'Tươi mới, nhiều năng lượng tích cực về niềm vui chăm chút bản thân.' }
+    ],
+    music: [
+      { title: 'Fresh Forest & Morning Birds Ambient', vibe: 'Âm thanh thiên nhiên', query: 'morning forest nature ambient relaxing music' },
+      { title: 'Soft Jazz & Green Tea Afternoon', vibe: 'Smooth Jazz', query: 'soft jazz afternoon tea playlist' }
     ]
   },
   chill: {
@@ -94,6 +118,14 @@ const QUIZ_RESULTS = {
       'Dành 15 phút mỗi ngày cho "tea time"',
       'Thử pha trà theo công thức riêng',
       'Chia sẻ trà với bạn bè, người thân'
+    ],
+    movies: [
+      { title: 'Midnight Diner (Quán Ăn Đêm – Tokyo Stories)', genre: 'Đời thường • Nhật Bản', desc: 'Những câu chuyện nhỏ ấm lòng bên món ăn và tách trà nóng.' },
+      { title: 'Soul (Cuộc Sống Nhiệm Màu – Pixar)', genre: 'Hoạt hình • Sâu sắc', desc: 'Nhắc chúng ta chậm lại để trân trọng từng khoảnh khắc bình dị mỗi ngày.' }
+    ],
+    music: [
+      { title: 'Autumn Tea Time Lo-fi & Vinyl Jazz', vibe: 'Chillhop / Jazz', query: 'autumn tea time lofi jazz chillhop' },
+      { title: 'Nhạc Trịnh & Acoustic Chiều Mưa', vibe: 'Acoustic hoài niệm', query: 'nhac acoustic chieu mua chill viet nam' }
     ]
   }
 };
@@ -241,6 +273,35 @@ function showResult() {
           ${recommendedProducts.map(p => createProductCard(p)).join('')}
         </div>
       </div>
+
+      <div class="quiz-chill-section">
+        <h3>🎬 Phim &amp; 🎵 Nhạc thưởng thức cùng tách trà</h3>
+        <p class="quiz-chill-sub">Combo giải trí được chọn lọc đồng điệu với tâm trạng và hương vị trà của bạn hôm nay</p>
+        <div class="quiz-chill-grid">
+          <div class="quiz-chill-box">
+            <h4>🎬 Phim gợi ý</h4>
+            ${result.movies.map(m => `
+              <div class="chill-item">
+                <div class="chill-item-title">${m.title}</div>
+                <span class="chill-item-tag">${m.genre}</span>
+                <p>${m.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="quiz-chill-box">
+            <h4>🎵 Nhạc / Playlist</h4>
+            ${result.music.map(mu => `
+              <div class="chill-item">
+                <div class="chill-item-title">${mu.title}</div>
+                <span class="chill-item-tag">${mu.vibe}</span>
+                <div class="chill-music-actions">
+                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(mu.query)}" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">▶ Nghe trên YouTube</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
       
       <div style="margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap">
         <button class="btn btn-primary" onclick="location.href='shop.html'">🛒 Mua ngay</button>
@@ -249,6 +310,18 @@ function showResult() {
       </div>
     </div>
   `;
+
+  container.querySelectorAll('.product-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.quick-actions') || e.target.closest('.add-to-cart-btn')) return;
+      window.location.href = `product-detail.html?id=${card.dataset.id}`;
+    });
+  });
+
+  if (typeof initScrollAnimations === 'function') {
+    initScrollAnimations();
+  }
 }
 
 function restartQuiz() {

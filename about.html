@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về Dự Án & Chuẩn Mực Chuyên Môn – MocAndChill</title>
+  <meta name="description" content="Câu chuyện thương hiệu, sứ mệnh, tầm nhìn, đối tác, chuẩn mực E-E-A-T và tuân thủ pháp lý của MocAndChill.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+  <style>
+    /* ===== ABOUT PAGE SPECIFIC STYLES ===== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(46,93,58,0.1);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .story-content h2 {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .story-content p {
+      color: var(--text-light);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .story-visual {
+      background: linear-gradient(135deg, #E8F5E9 0%, var(--warm) 100%);
+      border-radius: var(--radius);
+      padding: 40px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .story-visual .big-emoji {
+      font-size: 5rem;
+      margin-bottom: 16px;
+    }
+
+    .story-quote {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .vm-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .vm-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+    }
+
+    .vm-card .vm-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .vm-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .vm-card p {
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .value-card:hover {
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .value-card .v-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .value-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .value-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .partner-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .partner-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .partner-card .p-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .partner-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .partner-card p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* E-E-A-T & Legal Compliance Cards */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .compliance-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      border-top: 4px solid var(--primary);
+    }
+
+    .compliance-card.accent-top {
+      border-top-color: var(--accent);
+    }
+
+    .compliance-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compliance-card p, .compliance-card li {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .compliance-card ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .compliance-card li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .compliance-card li::before {
+      content: '•';
+      color: var(--primary);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .advisors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .advisor-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .advisor-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E8F5E9, var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .advisor-info h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .advisor-role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .advisor-info p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1024px) {
+      .story-grid, .vm-grid, .advisors-grid { grid-template-columns: 1fr; }
+      .values-grid, .compliance-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .partners-grid { grid-template-columns: 1fr; }
+      .advisor-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
+        Moc&amp;<span>Chill</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="about.html" class="active">Về dự án</a>
+        <a href="duoc-lieu.html">Dược liệu</a>
+        <a href="blog.html">Blog</a>
+        <a href="shop.html">Cửa hàng</a>
+        <a href="quiz.html">Quiz</a>
+      </div>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">
+          🛒 <span class="cart-badge" data-count="0"></span>
+        </a>
+        <a href="quiz.html" class="btn btn-primary btn-sm">Làm Quiz ✨</a>
+      </div>
+      <div class="mobile-toggle" onclick="this.closest('.navbar').querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" style="background: linear-gradient(135deg, var(--cream) 0%, #E8F5E9 60%, var(--warm) 100%)">
+    <div class="container">
+      <h1>🌿 Câu Chuyện &amp; Chuẩn Mực MocAndChill</h1>
+      <p>Khơi dậy niềm hứng thú của giới trẻ với Đông y và Y dược cổ truyền trên nền tảng minh bạch, chuẩn khoa học</p>
+    </div>
+  </section>
+
+  <!-- Story & Problem Section -->
+  <section class="section" style="background: white">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-content fade-in">
+          <div class="story-badge">💡 Bối cảnh &amp; Lý do ra đời</div>
+          <h2>Làm mới Đông y để giới trẻ thực sự yêu thích</h2>
+          <p>
+            Thế hệ Gen Z và Millennials ngày nay đối mặt với áp lực học tập, công việc, thiếu ngủ và stress kéo dài. 
+            Nhu cầu tìm về các giải pháp chăm sóc sức khỏe tự nhiên (wellness), trà thảo mộc lành tính ngày càng tăng cao.
+          </p>
+          <p>
+            Tuy nhiên, các tài liệu Đông y và y dược truyền thống hiện nay thường mang tính hàn lâm, khô khan với nhiều 
+            thuật ngữ khó hiểu (như <em>tỳ vị hư hàn</em>, <em>sơ can giải uất</em>, <em>quy kinh</em>...). Điều này khiến người trẻ dù quan tâm 
+            nhưng khó tiếp cận và dễ áp dụng sai cách.
+          </p>
+          <p>
+            <strong>MocAndChill</strong> ra đời với mong muốn trở thành cầu nối: bình dân hóa kiến thức Đông y &amp; y dược học 
+            trở nên <strong>trực quan, chuẩn xác và hợp gu giới trẻ</strong> — từ Bách khoa Dược liệu đa chiều, bài Quiz bắt tâm trạng, 
+            cho đến các set trà thảo mộc tự pha tại nhà.
+          </p>
+        </div>
+        <div class="story-visual fade-in">
+          <div class="big-emoji">🍵🌱📖</div>
+          <p class="story-quote">
+            "Đông y không hề cũ kỹ — chỉ là cách chúng ta kể câu chuyện về thảo mộc cần một hơi thở mới, khoa học và minh bạch."
+          </p>
+          <span style="font-size:0.9rem; color:var(--text-light); font-weight:600">— Đội ngũ sáng lập MocAndChill —</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision, Mission & Values -->
+  <section class="section" style="background: var(--cream)">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tầm Nhìn, Sứ Mệnh &amp; Giá Trị</h2>
+        <p>Kim chỉ nam cho mọi hoạt động phát triển sản phẩm, nội dung và cộng đồng của MocAndChill</p>
+        <div class="leaf-divider">🍃</div>
+      </div>
+
+      <div class="vm-grid">
+        <div class="vm-card fade-in">
+          <div class="vm-icon" style="background: #E8F5E9">🔭</div>
+          <h3>Tầm nhìn (Vision)</h3>
+          <p>
+            Trở thành nền tảng phong cách sống thảo mộc &amp; giáo dục y dược cổ truyền được tin cậy hàng đầu 
+            của giới trẻ Việt Nam — nơi mỗi người trẻ đều có thể tra cứu đúng, hiểu đúng và ứng dụng thảo mộc 
+            an toàn vào nhịp sống hiện đại.
+          </p>
+        </div>
+        <div class="vm-card fade-in">
+          <div class="vm-icon" style="background: #FFF3E0">🎯</div>
+          <h3>Sứ mệnh (Mission)</h3>
+          <p>
+            Khơi dậy sự hứng thú của giới trẻ với Đông y và y dược thông qua chuẩn hóa tri thức khoa học dễ hiểu, 
+            kết hợp cung cấp các sản phẩm trà thảo mộc lành tính, minh bạch nguồn gốc từ nông trại Việt.
+          </p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <div class="v-icon">💚</div>
+          <h4>Giá trị cho Khách hàng</h4>
+          <p>Tra cứu dược liệu theo chuẩn E-E-A-T, nhận gợi ý đồ uống phù hợp qua Quiz và sử dụng trà thảo mộc nguyên chất, không chất bảo quản.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="v-icon">🎓</div>
+          <h4>Giá trị cho Xã hội</h4>
+          <p>Bảo tồn và lan tỏa tri thức Đông y Việt Nam đến thế hệ trẻ, nâng cao ý thức chăm sóc sức khỏe chủ động và dùng thảo mộc đúng cách.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="v-icon">🌏</div>
+          <h4>Giá trị cho Môi trường</h4>
+          <p>Ưu tiên bao bì thân thiện môi trường, đồng hành cùng các vùng trồng dược liệu bền vững tại Đà Lạt, Đồng Tháp, Tây Nguyên.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Compliance & E-E-A-T Standards -->
+  <section class="section" style="background: white">
+    <div class="container">
+      <div class="section-header">
+        <h2>Chuẩn Mực Pháp Lý &amp; Chuyên Môn (E-E-A-T)</h2>
+        <p>Cam kết ranh giới nội dung y tế, bản quyền hình ảnh và độ tin cậy học thuật</p>
+        <div class="leaf-divider">⚖️</div>
+      </div>
+
+      <div class="compliance-grid">
+        <div class="compliance-card fade-in">
+          <h3>⚖️ Ranh giới Nội dung &amp; Pháp lý</h3>
+          <ul>
+            <li><strong>Giáo dục &amp; Tra cứu:</strong> Tuyệt đối không kê đơn, không bắt bệnh, không sử dụng từ ngữ khẳng định như <em>"đặc trị"</em> hay <em>"chữa dứt điểm"</em>.</li>
+            <li><strong>Hoạt động E-commerce:</strong> Tuân thủ quy định thương mại điện tử của Bộ Công Thương đối với kinh doanh trà thảo mộc/thực phẩm.</li>
+            <li><strong>Khuyến cáo bắt buộc:</strong> Các sản phẩm trà thảo mộc tại cửa hàng không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</li>
+          </ul>
+        </div>
+
+        <div class="compliance-card accent-top fade-in">
+          <h3>🔬 Chuẩn mực E-E-A-T</h3>
+          <ul>
+            <li><strong>Định danh khoa học:</strong> Mọi vị thuốc đều kèm Tên Latin, Họ thực vật và Tên gọi địa phương để tránh nhầm lẫn vùng miền.</li>
+            <li><strong>An toàn đặt lên hàng đầu:</strong> Luôn hiển thị Chống chỉ định, tác dụng phụ, tương tác thuốc và cảnh báo nhầm lẫn cây có độc.</li>
+            <li><strong>Trích dẫn uy tín:</strong> Tham chiếu từ <em>Dược điển Việt Nam</em>, sách <em>Những cây thuốc và vị thuốc Việt Nam</em> (GS. Đỗ Tất Lợi), Viện Dược liệu &amp; PubMed.</li>
+          </ul>
+        </div>
+
+        <div class="compliance-card fade-in">
+          <h3>📸 Bản quyền Hình ảnh &amp; Thuật ngữ</h3>
+          <ul>
+            <li><strong>Nguồn ảnh minh bạch:</strong> Không sử dụng ảnh dược liệu trôi nổi trên mạng; ưu tiên ảnh tự chụp hoặc nguồn mở khoa học (Wikimedia Commons, GBIF) có ghi nguồn.</li>
+            <li><strong>Nhận diện đa góc độ:</strong> Mô tả rõ đặc điểm nhận dạng ngoài tự nhiên (lá, gân lá, hoa) và sau sơ chế/phơi khô.</li>
+            <li><strong>Bình dân hóa Đông y:</strong> Giải nghĩa các khái niệm chuyên sâu sang ngôn ngữ hiện đại dễ hiểu cho người trẻ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Editorial & Advisory Board -->
+      <div class="advisors-grid">
+        <div class="advisor-card fade-in">
+          <div class="advisor-avatar">👩‍⚕️</div>
+          <div class="advisor-info">
+            <h4>ThS. DS. Nguyễn Minh Khuê</h4>
+            <span class="advisor-role">Cố vấn Chuyên môn Dược liệu &amp; Kiểm duyệt E-E-A-T</span>
+            <p>
+              Tốt nghiệp Đại học Dược Hà Nội, chuyên ngành Dược liệu – Dược học cổ truyền. Chịu trách nhiệm 
+              rà soát tên khoa học, liều lượng tham khảo, tương tác thuốc và cảnh báo an toàn cho toàn bộ Bách khoa Dược liệu.
+            </p>
+          </div>
+        </div>
+        <div class="advisor-card fade-in">
+          <div class="advisor-avatar">👨‍⚕️</div>
+          <div class="advisor-info">
+            <h4>BS. YHCT. Trần Hoàng Nam</h4>
+            <span class="advisor-role">Cố vấn Y học Cổ truyền &amp; Bình dân hóa Thuật ngữ</span>
+            <p>
+              Bác sĩ Y học cổ truyền với 8 năm kinh nghiệm tư vấn sức khỏe dự phòng. Phụ trách kiểm chứng 
+              tính vị – quy kinh và biên dịch các khái niệm Đông y sang ngôn ngữ gần gũi với thế hệ trẻ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Partners & Resources -->
+  <section class="section" style="background: var(--bg)">
+    <div class="container">
+      <div class="section-header">
+        <h2>Hệ Sinh Thái Đối Tác &amp; Nguồn Lực</h2>
+        <p>Những mảnh ghép tạo nên chất lượng sản phẩm và độ tin cậy tri thức y dược</p>
+        <div class="leaf-divider">🤝</div>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card fade-in">
+          <div class="p-emoji">🏔️</div>
+          <h4>Vùng trồng Bản địa</h4>
+          <p>Hợp tác với nông trại thảo mộc sạch tại Đà Lạt, Đồng Tháp, Tây Nguyên và Yên Bái.</p>
+        </div>
+        <div class="partner-card fade-in">
+          <div class="p-emoji">👨‍⚕️</div>
+          <h4>Hội đồng Cố vấn</h4>
+          <p>Dược sĩ &amp; Bác sĩ YHCT kiểm duyệt định danh khoa học, công năng và chống chỉ định.</p>
+        </div>
+        <div class="partner-card fade-in">
+          <div class="p-emoji">📚</div>
+          <h4>Nguồn học thuật mở</h4>
+          <p>Dữ liệu đối chiếu Dược điển Việt Nam, Viện Dược liệu, PubMed, Wikimedia Commons &amp; GBIF.</p>
+        </div>
+        <div class="partner-card fade-in">
+          <div class="p-emoji">🚚</div>
+          <h4>Vận chuyển &amp; Đóng gói</h4>
+          <p>Đối tác giao nhận nhanh toàn quốc kết hợp xưởng bao bì giấy kraft thân thiện môi trường.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="quiz-teaser section">
+    <div class="container">
+      <div class="quiz-teaser-content">
+        <h2>Khám phá Đông y<br>theo cách của bạn 🌿</h2>
+        <p>
+          Bắt đầu hành trình tìm hiểu thảo mộc qua Bách khoa Dược liệu chuẩn E-E-A-T hoặc làm nhanh bài Quiz 
+          để tìm ra tách trà phù hợp nhất với bạn hôm nay.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a href="duoc-lieu.html" class="btn btn-accent">📖 Khám phá Dược liệu</a>
+          <a href="quiz.html" class="btn" style="background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3)">🧪 Làm Quiz ngay</a>
+        </div>
+      </div>
+      <div class="quiz-preview">
+        <h3>🚀 Điểm nhấn Dự án</h3>
+        <a href="duoc-lieu.html" class="quiz-option">
+          <span class="option-emoji">🌿</span>
+          <span class="option-text">Bách khoa dược liệu đa chiều chuẩn E-E-A-T</span>
+        </a>
+        <a href="quiz.html" class="quiz-option">
+          <span class="option-emoji">🧪</span>
+          <span class="option-text">Quiz cá nhân hóa gợi ý trà trong 1 phút</span>
+        </a>
+        <a href="shop.html" class="quiz-option">
+          <span class="option-emoji">🛍️</span>
+          <span class="option-text">Shop trà &amp; dụng cụ pha chế tại nhà</span>
+        </a>
+        <a href="blog.html" class="quiz-option">
+          <span class="option-emoji">📝</span>
+          <span class="option-text">Tạp chí lối sống xanh &amp; kiến thức thảo mộc</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon"><img src="images/logo-icon.svg" alt="MocAndChill Logo"></div>
+            Moc&amp;<span>Chill</span>
+          </a>
+          <p>Nền tảng kết nối giới trẻ với lối sống thảo mộc, y học cổ truyền. Sống xanh, sống chill.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🎵</a>
+            <a href="#">📺</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Sản phẩm</h4>
+          <a href="shop.html">Trà thảo mộc</a>
+          <a href="shop.html">Set quà tặng</a>
+          <a href="shop.html">Dụng cụ pha trà</a>
+        </div>
+        <div class="footer-col">
+          <h4>Về chúng tôi</h4>
+          <a href="about.html">Câu chuyện dự án</a>
+          <a href="duoc-lieu.html">Bách khoa dược liệu</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <a href="#">Chính sách đổi trả</a>
+          <a href="#">Vận chuyển</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <strong>⚕️ Tuyên bố miễn trừ trách nhiệm (Medical Disclaimer):</strong> Toàn bộ nội dung về dược liệu, bài viết y học cổ truyền và gợi ý trên MocAndChill chỉ mang tính chất giáo dục và tham khảo, không thay thế cho chẩn đoán, kê đơn hay phác đồ điều trị y khoa. Vui lòng tham vấn bác sĩ Y học cổ truyền hoặc dược sĩ trước khi sử dụng. Các sản phẩm trà thảo mộc không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MocAndChill. All rights reserved.</span>
+        <span>Made with 🍵 &amp; ❤️</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
